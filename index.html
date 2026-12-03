@@ -924,9 +924,14 @@
                         Entstanden in der Robotik AG des Lessing-Gymnasiums. Mehr Infos über unsere Schule und unsere AGs findest du direkt auf der offiziellen Schulhomepage.
                     </p>
                 </div>
-                <a href="https://www.lgnu.de" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="flex-shrink: 0;">
-                    Zur Schulwebsite (www.lgnu.de) ↗
-                </a>
+                <div style="display: flex; flex-direction: column; gap: 0.65rem; flex-shrink: 0;">
+                    <a href="https://www.lgnu.de/lernen-erleben/robotik" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        🤖 Zu Robotik Info ↗
+                    </a>
+                    <a href="https://www.lgnu.de" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+                        Zur Schulwebsite (www.lgnu.de) ↗
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -1556,7 +1561,6 @@
                 if (pwInput.value === ADMIN_PASSWORD) {
                     isAdminAuthenticated = true;
                     loginError.style.display = "none";
-                    loginView.style.display = "none";
                     dashboardView.style.display = "block";
                     pwInput.value = "";
                     showToast("Admin-Bereich entsperrt!");
