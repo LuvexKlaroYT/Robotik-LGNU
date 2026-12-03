@@ -818,6 +818,12 @@
                     </svg>
                     Wettbewerbe
                 </button>
+                <button class="nav-item" data-target="sponsoren" onclick="navigateTo('sponsoren')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    Sponsoren & Partner
+                </button>
                 <button class="nav-item" data-target="admin" onclick="navigateTo('admin')">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -867,7 +873,7 @@
                             <span class="spec-pill-icon">⚡</span>
                             <div>
                                 <div class="spec-pill-label">Steuerung & Code</div>
-                                <div class="spec-pill-val">ESP-32 Mikrocontroller</div>
+                                <div class="spec-pill-val">ESP 32 S3</div>
                             </div>
                         </div>
                     </div>
@@ -879,13 +885,16 @@
                         <button class="btn btn-secondary" onclick="navigateTo('team')">
                             👥 Unser Team ansehen
                         </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('sponsoren')">
+                            🤝 Sponsoren & Partner
+                        </button>
                     </div>
                 </div>
 
                 <!-- Tech-Kart Illustration -->
                 <div class="kart-card">
                     <div class="kart-card-header">
-                        <span>SYS://ESP32-CORE</span>
+                        <span>SYS://ESP32-S3-CORE</span>
                         <span style="color: var(--sour-lime);">● READY TO RACE</span>
                     </div>
                     <svg viewBox="0 0 320 190" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -896,9 +905,9 @@
                         <path d="M75 125 L105 90 H195 L235 115 L250 130 H65 Z" fill="#171c28" stroke="#a3ff12" stroke-width="3" stroke-linejoin="round"/>
                         <!-- Spoiler -->
                         <path d="M68 90 L55 68 H85 L88 90" fill="#00f0ff" fill-opacity="0.2" stroke="#00f0ff" stroke-width="2.5" stroke-linejoin="round"/>
-                        <!-- ESP32 Chip -->
-                        <rect x="130" y="70" width="46" height="26" rx="4" fill="#0a0c10" stroke="#00f0ff" stroke-width="2.5"/>
-                        <text x="153" y="87" fill="#a3ff12" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">ESP32</text>
+                        <!-- ESP32-S3 Chip -->
+                        <rect x="124" y="70" width="58" height="26" rx="4" fill="#0a0c10" stroke="#00f0ff" stroke-width="2.5"/>
+                        <text x="153" y="87" fill="#a3ff12" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">ESP32-S3</text>
                         <!-- Funkwellen -->
                         <path d="M142 61 Q153 53 164 61" stroke="#a3ff12" stroke-width="2" stroke-linecap="round"/>
                         <path d="M135 54 Q153 42 171 54" stroke="#a3ff12" stroke-width="2" stroke-linecap="round" stroke-opacity="0.6"/>
@@ -942,7 +951,7 @@
             <span class="section-eyebrow">// TEAM_ROSTER</span>
             <h1 class="page-title">Wer sind <span class="text-gradient">wir?</span></h1>
             <p style="color: var(--text-muted); max-width: 620px;">
-                Wir sind das Team <strong id="team-page-name">„Die Sauren“</strong> aus der Robotik AG am Lessing-Gymnasium. Gemeinsam entwickeln wir Hardware, Mechanik und die ESP-32 Software für unseren Renn-Roboter.
+                Wir sind das Team <strong id="team-page-name">„Die Sauren“</strong> aus der Robotik AG am Lessing-Gymnasium. Gemeinsam entwickeln wir Hardware, Mechanik und die ESP32-S3 Software für unseren Renn-Roboter.
             </p>
 
             <!-- Dynamische Team-Liste -->
@@ -964,7 +973,21 @@
         </section>
 
         <!-- =================================================================
-             SEITE 4: ADMIN-BEREICH (PASSWORT: RAG2027)
+             SEITE 4: SPONSOREN & PARTNER
+             ================================================================= -->
+        <section id="page-sponsoren" class="page-view">
+            <span class="section-eyebrow">// SPONSORS_&_PARTNERS</span>
+            <h1 class="page-title">Sponsoren & <span class="text-gradient">Partner</span></h1>
+            <p style="color: var(--text-muted); max-width: 640px;">
+                Vielen Dank an alle Unterstützer, Sponsoren und Partner, die unsere Robotik AG und unser ESP32-S3 Projekt möglich machen!
+            </p>
+
+            <!-- Dynamische Sponsoren-Liste -->
+            <div id="sponsors-cards-container" class="cards-grid comp-grid"></div>
+        </section>
+
+        <!-- =================================================================
+             SEITE 5: ADMIN-BEREICH (PASSWORT: RAG2027)
              ================================================================= -->
         <section id="page-admin" class="page-view">
             <span class="section-eyebrow">// RESTRICTED_ACCESS</span>
@@ -1040,7 +1063,7 @@
                         </div>
                         <div class="form-group">
                             <label for="new-comp-info">Infos & Technik-Details *</label>
-                            <input type="text" id="new-comp-info" class="form-input" placeholder="z. B. Steuerung mit ESP-32" required>
+                            <input type="text" id="new-comp-info" class="form-input" placeholder="z. B. Steuerung mit ESP32-S3" required>
                         </div>
                         <div style="grid-column: 1 / -1;">
                             <button type="submit" class="btn btn-primary">+ Wettbewerb hinzufügen</button>
@@ -1067,7 +1090,7 @@
                         </div>
                         <div class="form-group">
                             <label for="new-member-role">Rolle / Bereich (optional)</label>
-                            <input type="text" id="new-member-role" class="form-input" placeholder="z. B. ESP-32 Programmierung">
+                            <input type="text" id="new-member-role" class="form-input" placeholder="z. B. ESP32-S3 Programmierung">
                         </div>
                         <div style="grid-column: 1 / -1;">
                             <button type="submit" class="btn btn-cyan">+ Mitglied hinzufügen</button>
@@ -1077,6 +1100,37 @@
                     <div style="margin-top: 1.5rem;">
                         <h3 style="font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktuelle Teammitglieder</h3>
                         <div id="admin-member-list"></div>
+                    </div>
+                </div>
+
+                <!-- 2B. SPONSOREN & PARTNER VERWALTEN -->
+                <div class="admin-box">
+                    <h2 style="font-size: 1.25rem; color: var(--sour-lime);">🤝 Sponsoren & Partner verwalten</h2>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+                        Füge Sponsoren, Förderer oder Partner inklusive Website-Link hinzu oder entferne bestehende Einträge.
+                    </p>
+
+                    <form id="add-sponsor-form" class="form-grid two-col">
+                        <div class="form-group">
+                            <label for="new-sponsor-name">Name des Sponsors / Partners *</label>
+                            <input type="text" id="new-sponsor-name" class="form-input" placeholder="z. B. Förderverein Lessing-Gymnasium" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-sponsor-url">Website-Link (optional)</label>
+                            <input type="url" id="new-sponsor-url" class="form-input" placeholder="z. B. https://www.beispiel.de">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="new-sponsor-desc">Beschreibung / Unterstützung *</label>
+                            <input type="text" id="new-sponsor-desc" class="form-input" placeholder="z. B. Unterstützung bei ESP32-S3 Hardware & Bauteilen" required>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="btn btn-primary">+ Sponsor / Partner hinzufügen</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h3 style="font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktuelle Sponsoren & Partner</h3>
+                        <div id="admin-sponsor-list"></div>
                     </div>
                 </div>
 
@@ -1141,7 +1195,7 @@
             showReloadBanner: false,
             reloadAlertTimestamp: 0,
             members: [
-                { id: "m1", name: "Adrian Kehayov", role: "ESP-32 & Hardware" },
+                { id: "m1", name: "Adrian Kehayov", role: "ESP32-S3 & Hardware" },
                 { id: "m2", name: "Daniel Ernst", role: "Konstruktion & Technik" },
                 { id: "m3", name: "Sofia Shoeb", role: "Programmierung & Design" }
             ],
@@ -1151,13 +1205,21 @@
                     name: "Mario-Kart Rennen",
                     date: "Februar 2027",
                     place: "Anstehend / In Vorbereitung",
-                    info: "Unser Hauptprojekt in der Robotik AG! Programmierung und Steuerung unseres Renn-Karts über einen ESP-32 Mikrocontroller."
+                    info: "Unser Hauptprojekt in der Robotik AG! Programmierung und Steuerung unseres Renn-Karts über einen ESP 32 S3."
+                }
+            ],
+            sponsors: [
+                {
+                    id: "s1",
+                    name: "Lessing-Gymnasium & Förderkreis",
+                    url: "https://www.lgnu.de/lernen-erleben/robotik",
+                    description: "Bereitstellung der Robotik-Werkstatt, 3D-Drucker und Unterstützung unserer ESP32-S3 Renn-Projekte."
                 }
             ]
         };
 
         const ADMIN_PASSWORD = "RAG2027";
-        const STORAGE_KEY = "die_sauren_rag_data_v4";
+        const STORAGE_KEY = "die_sauren_rag_data_v5";
         const DISMISSED_ALERT_KEY = "die_sauren_dismissed_alert_ts";
 
         let appData = {
@@ -1166,104 +1228,214 @@
             showReloadBanner: false,
             reloadAlertTimestamp: 0,
             members: [],
-            competitions: []
+            competitions: [],
+            sponsors: []
         };
         let isAdminAuthenticated = false;
         let firestoreDb = null;
 
         // =====================================================================
-        // DATEN LADEN & SPEICHERN (Firebase Firestore Live-Sync + localStorage Fallback)
+        // DATEN-SYNCHRONISATION (FIREBASE CLOUD ODER LOCALSTORAGE FALLBACK)
         // =====================================================================
-        async function initDataSync() {
-            const hasValidFirebase = firebaseConfig.apiKey && firebaseConfig.apiKey !== "DEIN_API_KEY";
+        function isFirebaseConfigured() {
+            return (
+                firebaseConfig &&
+                firebaseConfig.apiKey &&
+                firebaseConfig.apiKey !== "DEIN_API_KEY" &&
+                firebaseConfig.projectId &&
+                firebaseConfig.projectId !== "DEIN_PROJEKT"
+            );
+        }
 
-            if (hasValidFirebase) {
-                try {
-                    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-                    const { getFirestore, doc, onSnapshot, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-
-                    const app = initializeApp(firebaseConfig);
-                    const db = getFirestore(app);
-                    const docRef = doc(db, "robotik_ag", "die_sauren_main");
-
-                    firestoreDb = { docRef, setDoc };
-
-                    onSnapshot(docRef, (snapshot) => {
-                        if (snapshot.exists()) {
-                            applyIncomingData(snapshot.data());
-                        } else {
-                            appData = JSON.parse(JSON.stringify(initialData));
-                            setDoc(docRef, appData);
-                            renderAll();
-                        }
-                    }, (error) => {
-                        console.error("Firestore Live-Sync Fehler:", error);
-                        loadLocalData();
-                        renderAll();
-                    });
-                    return;
-                } catch (err) {
-                    console.error("Firebase konnte nicht geladen werden, nutze lokalen Speicher:", err);
-                }
-            }
-
-            // Fallback: Lokaler Browser-Speicher + Live-Sync zwischen offenen Browser-Tabs
-            loadLocalData();
-            renderAll();
-
-            window.addEventListener("storage", (event) => {
-                if (event.key === STORAGE_KEY && event.newValue) {
+        function initDataSync() {
+            if (isFirebaseConfigured()) {
+                loadFirebaseSDKs().then(() => {
                     try {
-                        applyIncomingData(JSON.parse(event.newValue));
+                        if (!firebase.apps.length) {
+                            firebase.initializeApp(firebaseConfig);
+                        }
+                        firestoreDb = firebase.firestore();
+                        firestoreDb.collection("robotik_ag").doc("main_data").onSnapshot((doc) => {
+                            if (doc.exists) {
+                                applyLoadedData(doc.data());
+                            } else {
+                                applyLoadedData(initialData);
+                                saveData();
+                            }
+                        }, (err) => {
+                            console.warn("Firestore-Fehler, wechsle zu LocalStorage:", err);
+                            loadFromLocalStorage();
+                        });
                     } catch (e) {
-                        console.error("Storage-Sync Fehler:", e);
+                        console.warn("Firebase-Initialisierung fehlgeschlagen:", e);
+                        loadFromLocalStorage();
                     }
+                }).catch(() => {
+                    loadFromLocalStorage();
+                });
+            } else {
+                loadFromLocalStorage();
+                window.addEventListener("storage", (e) => {
+                    if (e.key === STORAGE_KEY) {
+                        loadFromLocalStorage();
+                    }
+                });
+            }
+        }
+
+        function loadFirebaseSDKs() {
+            return new Promise((resolve, reject) => {
+                if (window.firebase && window.firebase.firestore) {
+                    resolve();
+                    return;
                 }
+                const appScript = document.createElement("script");
+                appScript.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+                appScript.onload = () => {
+                    const dbScript = document.createElement("script");
+                    dbScript.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js";
+                    dbScript.onload = resolve;
+                    dbScript.onerror = reject;
+                    document.head.appendChild(dbScript);
+                };
+                appScript.onerror = reject;
+                document.head.appendChild(appScript);
             });
         }
 
-        function applyIncomingData(parsed) {
-            appData.teamName = typeof parsed.teamName === "string" && parsed.teamName.trim() !== ""
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    applyLoadedData(JSON.parse(raw));
+                } else {
+                    applyLoadedData(initialData);
+                }
+            } catch (e) {
+                applyLoadedData(initialData);
+            }
+        }
+
+        function applyLoadedData(parsed) {
+            appData.teamName = typeof parsed.teamName === "string" && parsed.teamName.trim()
                 ? parsed.teamName.trim()
                 : initialData.teamName;
-            appData.homeDescription = typeof parsed.homeDescription === "string" && parsed.homeDescription.trim() !== ""
+            appData.homeDescription = typeof parsed.homeDescription === "string" && parsed.homeDescription.trim()
                 ? parsed.homeDescription
                 : initialData.homeDescription;
             appData.showReloadBanner = Boolean(parsed.showReloadBanner);
             appData.reloadAlertTimestamp = typeof parsed.reloadAlertTimestamp === "number" ? parsed.reloadAlertTimestamp : 0;
             appData.members = Array.isArray(parsed.members) ? parsed.members : [...initialData.members];
             appData.competitions = Array.isArray(parsed.competitions) ? parsed.competitions : [...initialData.competitions];
+            appData.sponsors = Array.isArray(parsed.sponsors) ? parsed.sponsors : [...initialData.sponsors];
             renderAll();
         }
 
-        function loadLocalData() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    applyIncomingData(JSON.parse(raw));
-                } else {
-                    appData = JSON.parse(JSON.stringify(initialData));
-                }
-            } catch (err) {
-                console.error("Fehler beim Laden:", err);
-                appData = JSON.parse(JSON.stringify(initialData));
-            }
-        }
-
-        async function saveData() {
+        function saveData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch (err) {
-                console.error("Fehler beim lokalen Speichern:", err);
+            } catch (e) {
+                console.warn("LocalStorage konnte nicht geschrieben werden:", e);
             }
 
             if (firestoreDb) {
-                try {
-                    await firestoreDb.setDoc(firestoreDb.docRef, appData);
-                } catch (err) {
-                    console.error("Fehler beim Speichern in Firebase:", err);
-                    showToast("Warnung: Cloud-Speicherung fehlgeschlagen!");
+                firestoreDb.collection("robotik_ag").doc("main_data").set(appData).catch((err) => {
+                    console.warn("Cloud-Speicherung fehlgeschlagen:", err);
+                });
+            }
+        }
+
+        // =====================================================================
+        // RENDERING DER EINZELNEN BEREICHE
+        // =====================================================================
+        function renderGlobalBanner() {
+            const overlayEl = document.getElementById("global-reload-overlay");
+            const statusBadge = document.getElementById("reload-banner-status");
+
+            if (statusBadge) {
+                if (appData.showReloadBanner) {
+                    statusBadge.textContent = "Status: Aktiv (Sichtbar für Besucher)";
+                    statusBadge.style.color = "var(--sour-lime)";
+                    statusBadge.style.borderColor = "rgba(163, 255, 18, 0.45)";
+                } else {
+                    statusBadge.textContent = "Status: Ausgeblendet";
+                    statusBadge.style.color = "var(--text-muted)";
+                    statusBadge.style.borderColor = "var(--border-color)";
                 }
+            }
+
+            if (!overlayEl) return;
+
+            const dismissedTs = Number(localStorage.getItem(DISMISSED_ALERT_KEY) || 0);
+            const alertTs = Number(appData.reloadAlertTimestamp || 0);
+
+            if (appData.showReloadBanner && alertTs > dismissedTs) {
+                overlayEl.classList.add("visible");
+            } else {
+                overlayEl.classList.remove("visible");
+            }
+        }
+
+        function renderHomeContent() {
+            const teamName = appData.teamName || initialData.teamName;
+            const upperName = teamName.toUpperCase();
+
+            document.title = `${teamName} | Robotik AG – Lessing-Gymnasium`;
+
+            const brandEl = document.getElementById("brand-name-display");
+            if (brandEl) {
+                const words = upperName.split(/\s+/);
+                if (words.length > 1) {
+                    const lastWord = words.pop();
+                    brandEl.innerHTML = `${escapeHtml(words.join(" "))} <span>${escapeHtml(lastWord)}</span>`;
+                } else {
+                    brandEl.innerHTML = `<span>${escapeHtml(upperName)}</span>`;
+                }
+            }
+
+            const homeTeamNameEl = document.getElementById("home-team-name");
+            if (homeTeamNameEl) {
+                homeTeamNameEl.textContent = teamName;
+            }
+
+            const kartTeamEl = document.getElementById("kart-team-name");
+            if (kartTeamEl) {
+                kartTeamEl.textContent = `TEAM: ${upperName}`;
+            }
+
+            const teamPageNameEl = document.getElementById("team-page-name");
+            if (teamPageNameEl) {
+                teamPageNameEl.textContent = `„${teamName}“`;
+            }
+
+            const footerTeamEl = document.getElementById("footer-team-name");
+            if (footerTeamEl) {
+                footerTeamEl.textContent = upperName;
+            }
+
+            const descEl = document.getElementById("home-desc-text");
+            if (descEl) {
+                descEl.textContent = appData.homeDescription;
+            }
+
+            const latestCompEl = document.getElementById("home-latest-comp");
+            if (latestCompEl) {
+                if (appData.competitions.length > 0) {
+                    const latest = appData.competitions[0];
+                    latestCompEl.textContent = `${latest.name} (${latest.date})`;
+                } else {
+                    latestCompEl.textContent = "Noch kein Wettbewerb eingetragen";
+                }
+            }
+
+            const adminTeamInput = document.getElementById("admin-team-name-input");
+            if (adminTeamInput && document.activeElement !== adminTeamInput) {
+                adminTeamInput.value = teamName;
+            }
+
+            const adminDescInput = document.getElementById("admin-home-desc-input");
+            if (adminDescInput && document.activeElement !== adminDescInput) {
+                adminDescInput.value = appData.homeDescription;
             }
         }
 
@@ -1278,22 +1450,21 @@
 
             container.innerHTML = appData.members.map((member, index) => {
                 const initials = member.name
-                    .split(" ")
-                    .map(part => part[0])
-                    .join("")
-                    .toUpperCase()
-                    .slice(0, 2);
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map(part => part[0].toUpperCase())
+                    .slice(0, 2)
+                    .join("") || "?";
                 const isCyan = index % 2 === 1;
-
                 return `
                     <div class="tech-card">
                         <div class="member-row">
-                            <div class="avatar-box ${isCyan ? "cyan" : ""}">${escapeHtml(initials || "?")}</div>
+                            <div class="avatar-box ${isCyan ? "cyan" : ""}">${escapeHtml(initials)}</div>
                             <div>
-                                <h3 style="font-size: 1.1rem; font-weight: 700;">${escapeHtml(member.name)}</h3>
-                                <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.15rem;">
+                                <div style="font-weight: 700; font-size: 1.05rem;">${escapeHtml(member.name)}</div>
+                                <div style="font-size: 0.84rem; color: var(--text-muted);">
                                     ${escapeHtml(member.role || "Robotik AG Mitglied")}
-                                </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1311,13 +1482,13 @@
             }
 
             container.innerHTML = appData.competitions.map(comp => {
-                const isPodium = /1\.|2\.|3\.|platz|sieg|gewinn/i.test(comp.place);
+                const isTopPlace = /1\.|2\.|3\.|platz|sieg|gewinn/i.test(comp.place);
                 return `
                     <div class="tech-card">
                         <div>
                             <div class="comp-meta">
                                 <span class="date-chip">📅 ${escapeHtml(comp.date)}</span>
-                                <span class="place-chip ${isPodium ? "gold" : ""}">🏆 ${escapeHtml(comp.place)}</span>
+                                <span class="place-chip ${isTopPlace ? "gold" : ""}">🏅 ${escapeHtml(comp.place)}</span>
                             </div>
                             <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">${escapeHtml(comp.name)}</h3>
                             <p style="color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(comp.info)}</p>
@@ -1329,8 +1500,6 @@
 
         function renderAdminLists() {
             const compListEl = document.getElementById("admin-comp-list");
-            const memberListEl = document.getElementById("admin-member-list");
-
             if (compListEl) {
                 if (appData.competitions.length === 0) {
                     compListEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Wettbewerbe vorhanden.</p>`;
@@ -1340,7 +1509,7 @@
                             <div>
                                 <div style="font-weight: 700; font-size: 0.95rem;">${escapeHtml(comp.name)}</div>
                                 <div style="font-size: 0.8rem; color: var(--text-muted);">
-                                    ${escapeHtml(comp.date)} • <span style="color: var(--sour-cyan);">${escapeHtml(comp.place)}</span>
+                                    ${escapeHtml(comp.date)} • <span style="color: var(--sour-lime);">${escapeHtml(comp.place)}</span>
                                 </div>
                             </div>
                             <button type="button" class="btn btn-danger" onclick="deleteCompetition('${escapeHtml(comp.id)}')">
@@ -1351,6 +1520,7 @@
                 }
             }
 
+            const memberListEl = document.getElementById("admin-member-list");
             if (memberListEl) {
                 if (appData.members.length === 0) {
                     memberListEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Mitglieder vorhanden.</p>`;
@@ -1359,7 +1529,7 @@
                         <div class="admin-list-item">
                             <div>
                                 <div style="font-weight: 700; font-size: 0.95rem;">${escapeHtml(member.name)}</div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(member.role || "Robotik AG")}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(member.role || "Robotik AG Mitglied")}</div>
                             </div>
                             <button type="button" class="btn btn-danger" onclick="deleteMember('${escapeHtml(member.id)}')">
                                 Löschen
@@ -1368,108 +1538,78 @@
                     `).join("");
                 }
             }
+
+            const sponsorListEl = document.getElementById("admin-sponsor-list");
+            if (sponsorListEl) {
+                if (appData.sponsors.length === 0) {
+                    sponsorListEl.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Sponsoren oder Partner vorhanden.</p>`;
+                } else {
+                    sponsorListEl.innerHTML = appData.sponsors.map(sponsor => `
+                        <div class="admin-list-item">
+                            <div>
+                                <div style="font-weight: 700; font-size: 0.95rem;">${escapeHtml(sponsor.name)}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">
+                                    ${escapeHtml(sponsor.description)}
+                                    ${sponsor.url ? ` • <span style="color: var(--sour-cyan);">${escapeHtml(sponsor.url)}</span>` : ""}
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-danger" onclick="deleteSponsor('${escapeHtml(sponsor.id)}')">
+                                Löschen
+                            </button>
+                        </div>
+                    `).join("");
+                }
+            }
+        }
+
+        function renderSponsorCards() {
+            const container = document.getElementById("sponsors-cards-container");
+            if (!container) return;
+
+            if (appData.sponsors.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted);">Noch keine Sponsoren oder Partner eingetragen.</p>`;
+                return;
+            }
+
+            container.innerHTML = appData.sponsors.map(sponsor => {
+                const safeUrl = sponsor.url && /^https?:\/\//i.test(sponsor.url) ? sponsor.url : "";
+                return `
+                    <div class="tech-card">
+                        <div>
+                            <div class="comp-meta">
+                                <span class="place-chip gold">🤝 Partner & Sponsor</span>
+                            </div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">${escapeHtml(sponsor.name)}</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: ${safeUrl ? "1.1rem" : "0"};">
+                                ${escapeHtml(sponsor.description)}
+                            </p>
+                        </div>
+                        ${safeUrl ? `
+                            <div>
+                                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="padding: 0.55rem 0.95rem; font-size: 0.84rem;">
+                                    Website besuchen ↗
+                                </a>
+                            </div>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
         }
 
         // =====================================================================
-        // RENDERING DER SEITEN-INHALTE (HOME, TEAM, WETTBEWERBE, ADMIN)
+        // RENDERING DER SEITEN-INHALTE (HOME, TEAM, WETTBEWERBE, SPONSOREN, ADMIN)
         // =====================================================================
         function renderAll() {
             renderGlobalBanner();
             renderHomeContent();
             renderTeamCards();
             renderCompetitionCards();
+            renderSponsorCards();
             renderAdminLists();
         }
 
-        function renderGlobalBanner() {
-            const overlayEl = document.getElementById("global-reload-overlay");
-            const statusEl = document.getElementById("reload-banner-status");
-
-            // Prüfen, ob dieser Browser diese spezifische Meldung (anhand des Zeitstempels) bereits durch Reload bestätigt hat
-            const dismissedTs = Number(localStorage.getItem(DISMISSED_ALERT_KEY) || "0");
-            const alertTs = Number(appData.reloadAlertTimestamp || 1);
-            const isDismissedByThisVisitor = dismissedTs >= alertTs;
-
-            // Im entsperrten Admin-Dashboard soll das Modal den Admin nicht selbst aussperren
-            const shouldShowOverlay = Boolean(appData.showReloadBanner) && !isDismissedByThisVisitor && !isAdminAuthenticated;
-
-            if (overlayEl) {
-                overlayEl.classList.toggle("visible", shouldShowOverlay);
-            }
-            if (statusEl) {
-                if (appData.showReloadBanner) {
-                    statusEl.textContent = "Status: Aktiv (Vollbild-Overlay für Besucher)";
-                    statusEl.style.color = "var(--sour-lime)";
-                    statusEl.style.borderColor = "rgba(163, 255, 18, 0.45)";
-                } else {
-                    statusEl.textContent = "Status: Ausgeblendet";
-                    statusEl.style.color = "var(--text-muted)";
-                    statusEl.style.borderColor = "var(--border-color)";
-                }
-            }
-        }
-
-        function renderHomeContent() {
-            const teamName = appData.teamName || initialData.teamName;
-            const brandDisplayEl = document.getElementById("brand-name-display");
-            const homeTeamNameEl = document.getElementById("home-team-name");
-            const kartTeamNameEl = document.getElementById("kart-team-name");
-            const teamPageNameEl = document.getElementById("team-page-name");
-            const footerTeamNameEl = document.getElementById("footer-team-name");
-            const adminTeamNameInput = document.getElementById("admin-team-name-input");
-
-            const descEl = document.getElementById("home-desc-text");
-            const latestCompEl = document.getElementById("home-latest-comp");
-            const adminDescInput = document.getElementById("admin-home-desc-input");
-
-            // Browser-Tab-Titel & alle Stellen mit Teamnamen aktualisieren
-            document.title = `${teamName} | Robotik AG – Lessing-Gymnasium`;
-
-            if (brandDisplayEl) {
-                const upperName = teamName.toUpperCase();
-                const spaceIdx = upperName.indexOf(" ");
-                if (spaceIdx > 0) {
-                    const firstPart = escapeHtml(upperName.slice(0, spaceIdx));
-                    const restPart = escapeHtml(upperName.slice(spaceIdx + 1));
-                    brandDisplayEl.innerHTML = `${firstPart} <span>${restPart}</span>`;
-                } else {
-                    brandDisplayEl.innerHTML = `<span>${escapeHtml(upperName)}</span>`;
-                }
-            }
-            if (homeTeamNameEl) {
-                homeTeamNameEl.textContent = teamName;
-            }
-            if (kartTeamNameEl) {
-                kartTeamNameEl.textContent = `TEAM: ${teamName.toUpperCase()}`;
-            }
-            if (teamPageNameEl) {
-                teamPageNameEl.textContent = `„${teamName}“`;
-            }
-            if (footerTeamNameEl) {
-                footerTeamNameEl.textContent = teamName.toUpperCase();
-            }
-            if (adminTeamNameInput && document.activeElement !== adminTeamNameInput) {
-                adminTeamNameInput.value = teamName;
-            }
-
-            if (descEl) {
-                descEl.textContent = appData.homeDescription;
-            }
-            if (adminDescInput && document.activeElement !== adminDescInput) {
-                adminDescInput.value = appData.homeDescription;
-            }
-            if (latestCompEl) {
-                if (appData.competitions.length > 0) {
-                    const latest = appData.competitions[0];
-                    latestCompEl.textContent = `${latest.name} (${latest.date})`;
-                } else {
-                    latestCompEl.textContent = "Noch kein Wettbewerb eingetragen";
-                }
-            }
-        }
-
         // =====================================================================
-        // SEITEN-NAVIGATION & BURGER-MENÜ STEUERUNG
+        // NAVIGATION & BURGER-MENÜ STEUERUNG
         // =====================================================================
         function navigateTo(pageId) {
             document.querySelectorAll(".page-view").forEach(section => {
@@ -1482,7 +1622,7 @@
             }
 
             document.querySelectorAll(".nav-item").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.target === pageId);
+                btn.classList.toggle("active", btn.getAttribute("data-target") === pageId);
             });
 
             closeDrawer();
@@ -1490,27 +1630,29 @@
         }
 
         function toggleDrawer() {
+            const btn = document.getElementById("burger-btn");
             const drawer = document.getElementById("nav-drawer");
             const overlay = document.getElementById("drawer-overlay");
-            const burger = document.getElementById("burger-btn");
             const isOpen = drawer.classList.toggle("open");
+            btn.classList.toggle("active", isOpen);
+            btn.setAttribute("aria-expanded", String(isOpen));
             overlay.classList.toggle("open", isOpen);
-            burger.classList.toggle("active", isOpen);
-            burger.setAttribute("aria-expanded", String(isOpen));
         }
 
         function closeDrawer() {
+            const btn = document.getElementById("burger-btn");
             const drawer = document.getElementById("nav-drawer");
             const overlay = document.getElementById("drawer-overlay");
-            const burger = document.getElementById("burger-btn");
-            drawer.classList.remove("open");
-            overlay.classList.remove("open");
-            burger.classList.remove("active");
-            burger.setAttribute("aria-expanded", "false");
+            if (drawer) drawer.classList.remove("open");
+            if (btn) {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-expanded", "false");
+            }
+            if (overlay) overlay.classList.remove("open");
         }
 
         // =====================================================================
-        // LÖSCH-AKTIONEN & HILFSFUNKTIONEN
+        // ADMIN LÖSCH- & HILFSFUNKTIONEN
         // =====================================================================
         function deleteCompetition(id) {
             appData.competitions = appData.competitions.filter(c => c.id !== id);
@@ -1526,54 +1668,64 @@
             showToast("Mitglied entfernt!");
         }
 
+        function deleteSponsor(id) {
+            appData.sponsors = appData.sponsors.filter(s => s.id !== id);
+            saveData();
+            renderAll();
+            showToast("Sponsor / Partner entfernt!");
+        }
+
         function showToast(message) {
             const toast = document.getElementById("toast");
             if (!toast) return;
             toast.textContent = message;
             toast.classList.add("show");
-            clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => {
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
                 toast.classList.remove("show");
             }, 2600);
         }
 
-        function escapeHtml(text) {
-            const div = document.createElement("div");
-            div.textContent = String(text ?? "");
-            return div.innerHTML;
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
         // =====================================================================
-        // EVENT-LISTENER SETUP
+        // EVENT LISTENER INITIALISIERUNG
         // =====================================================================
         function setupEventListeners() {
             document.getElementById("burger-btn").addEventListener("click", toggleDrawer);
             document.getElementById("drawer-overlay").addEventListener("click", closeDrawer);
 
-            const loginForm = document.getElementById("admin-login-form");
-            const loginView = document.getElementById("admin-login-view");
-            const dashboardView = document.getElementById("admin-dashboard-view");
-            const loginError = document.getElementById("admin-login-error");
-
-            loginForm.addEventListener("submit", (e) => {
+            // Admin Login
+            document.getElementById("admin-login-form").addEventListener("submit", (e) => {
                 e.preventDefault();
-                const pwInput = document.getElementById("admin-pw-input");
-                if (pwInput.value === ADMIN_PASSWORD) {
+                const pw = document.getElementById("admin-pw-input").value.trim();
+                const errorEl = document.getElementById("admin-login-error");
+
+                if (pw === ADMIN_PASSWORD) {
                     isAdminAuthenticated = true;
-                    loginError.style.display = "none";
-                    dashboardView.style.display = "block";
-                    pwInput.value = "";
+                    errorEl.style.display = "none";
+                    document.getElementById("admin-pw-input").value = "";
+                    document.getElementById("admin-login-view").style.display = "none";
+                    document.getElementById("admin-dashboard-view").style.display = "block";
+                    renderAll();
                     showToast("Admin-Bereich entsperrt!");
                 } else {
-                    loginError.style.display = "block";
+                    errorEl.style.display = "block";
                 }
             });
 
-            // Admin Logout
+            // Admin Logout / Sperren
             document.getElementById("admin-logout-btn").addEventListener("click", () => {
                 isAdminAuthenticated = false;
-                dashboardView.style.display = "none";
-                loginView.style.display = "block";
+                document.getElementById("admin-dashboard-view").style.display = "none";
+                document.getElementById("admin-login-view").style.display = "block";
                 showToast("Admin-Bereich gesperrt.");
             });
 
@@ -1583,6 +1735,7 @@
                 const newTeamName = document.getElementById("admin-team-name-input").value.trim();
                 const newDesc = document.getElementById("admin-home-desc-input").value.trim();
                 if (!newTeamName || !newDesc) return;
+
                 appData.teamName = newTeamName;
                 appData.homeDescription = newDesc;
                 saveData();
@@ -1598,14 +1751,14 @@
                 const place = document.getElementById("new-comp-place").value.trim();
                 const info = document.getElementById("new-comp-info").value.trim();
 
-                if (!name || !date) return;
+                if (!name || !date || !place || !info) return;
 
                 appData.competitions.unshift({
                     id: "c_" + Date.now(),
                     name,
                     date,
-                    place: place || "Teilnahme",
-                    info: info || "Robotik AG Projekt"
+                    place,
+                    info
                 });
 
                 saveData();
@@ -1632,6 +1785,33 @@
                 renderAll();
                 e.target.reset();
                 showToast("Mitglied hinzugefügt!");
+            });
+
+            // Sponsor / Partner hinzufügen
+            document.getElementById("add-sponsor-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("new-sponsor-name").value.trim();
+                const urlInput = document.getElementById("new-sponsor-url").value.trim();
+                const description = document.getElementById("new-sponsor-desc").value.trim();
+
+                if (!name || !description) return;
+
+                let normalizedUrl = "";
+                if (urlInput) {
+                    normalizedUrl = /^https?:\/\//i.test(urlInput) ? urlInput : "https://" + urlInput;
+                }
+
+                appData.sponsors.push({
+                    id: "s_" + Date.now(),
+                    name,
+                    url: normalizedUrl,
+                    description
+                });
+
+                saveData();
+                renderAll();
+                e.target.reset();
+                showToast("Sponsor / Partner hinzugefügt!");
             });
 
             // Live-Besucher-Hinweis zum Neuladen senden (aktivieren mit frischem Zeitstempel)
