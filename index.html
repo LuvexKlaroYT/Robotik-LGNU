@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Sauren Glühwürmchen | Robotik AG – Lessing-Gymnasium</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a3ff12'%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/%3E%3C/svg%3E">
+    <!-- Google Fonts: Inter & Space Grotesk für den Tech-Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & BASIS-STYLES (Sauer-Neon Dark Theme, 100% Self-Contained)
+           ===================================================================== */
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #12161f;
+            --bg-card-hover: #171c28;
+            --border-color: #232a3b;
+            --sour-lime: #a3ff12;
+            --sour-lime-dim: rgba(163, 255, 18, 0.14);
+            --sour-cyan: #00f0ff;
+            --sour-cyan-dim: rgba(0, 240, 255, 0.14);
+            --danger: #ff4757;
+            --danger-dim: rgba(255, 71, 87, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.55;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(163, 255, 18, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.08) 0%, transparent 45%);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* =====================================================================
+           HEADER & BURGER-MENÜ NAVIGATION (3 Striche ☰)
+           ===================================================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 12, 16, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--sour-lime-dim);
+            border: 1px solid rgba(163, 255, 18, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sour-lime);
+            box-shadow: 0 0 15px rgba(163, 255, 18, 0.15);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-name span {
+            color: var(--sour-lime);
+        }
+
+        /* Burger Button (immer sichtbar für einheitliche Navigation) */
+        .burger-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .burger-btn:hover, .burger-btn.active {
+            border-color: var(--sour-lime);
+            box-shadow: 0 0 14px rgba(163, 255, 18, 0.2);
+        }
+
+        .burger-line {
+            width: 22px;
+            height: 2.5px;
+            background-color: var(--sour-lime);
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        .burger-btn.active .burger-line:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .burger-btn.active .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-btn.active .burger-line:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Ausklappbares Drawer-Menü */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-drawer {
+            position: fixed;
+            top: 68px;
+            right: 0;
+            width: 100%;
+            max-width: 320px;
+            height: calc(100vh - 68px);
+            background: #0e121a;
+            border-left: 1px solid var(--border-color);
+            padding: 1.5rem;
+            z-index: 95;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .nav-drawer.open {
+            transform: translateX(0);
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            width: 100%;
+            padding: 0.95rem 1.1rem;
+            border-radius: var(--radius-md);
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-card);
+            border-color: var(--border-color);
+        }
+
+        .nav-item.active {
+            background: var(--sour-lime-dim);
+            border-color: rgba(163, 255, 18, 0.45);
+            color: var(--sour-lime);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           MAIN CONTAINER & SPA-SEITENANSICHTEN
+           ===================================================================== */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 3.5rem;
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =====================================================================
+           KOMPONENTEN & BUTTONS
+           ===================================================================== */
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            background: var(--sour-lime-dim);
+            border: 1px solid rgba(163, 255, 18, 0.35);
+            color: var(--sour-lime);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sour-lime);
+            box-shadow: 0 0 8px var(--sour-lime);
+        }
+
+        .section-eyebrow {
+            font-family: monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--sour-cyan);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .page-title {
+            font-size: clamp(1.9rem, 5vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(95deg, var(--sour-lime), var(--sour-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.35rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--sour-lime);
+            color: #0a0c10;
+            box-shadow: 0 4px 20px rgba(163, 255, 18, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #b5ff3b;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--sour-cyan);
+            color: var(--sour-cyan);
+        }
+
+        .btn-cyan {
+            background: var(--sour-cyan-dim);
+            color: var(--sour-cyan);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-cyan:hover {
+            background: var(--sour-cyan);
+            color: #0a0c10;
+        }
+
+        .btn-danger {
+            background: var(--danger-dim);
+            color: var(--danger);
+            border-color: rgba(255, 71, 87, 0.35);
+            padding: 0.45rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           HOME PAGE LAYOUT
+           ===================================================================== */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        @media (min-width: 820px) {
+            .hero-grid {
+                grid-template-columns: 1.25fr 0.95fr;
+                margin-top: 1.5rem;
+            }
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .spec-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .spec-pill-icon {
+            font-size: 1.35rem;
+        }
+
+        .spec-pill-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .spec-pill-val {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .kart-card {
+            background: linear-gradient(160deg, #151b26 0%, #0d1118 100%);
+            border: 1px solid rgba(163, 255, 18, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            box-shadow: 0 0 30px rgba(163, 255, 18, 0.08);
+        }
+
+        .kart-card-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .school-banner {
+            margin-top: 2.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 720px) {
+            .school-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.75rem 2rem;
+            }
+        }
+
+        /* =====================================================================
+           CARDS GRID (TEAM & WETTBEWERBE)
+           ===================================================================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid.team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cards-grid.comp-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .cards-grid.team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tech-card:hover {
+            border-color: rgba(163, 255, 18, 0.45);
+        }
+
+        .member-row {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+        }
+
+        .avatar-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--sour-lime-dim);
+            border: 1px solid rgba(163, 255, 18, 0.4);
+            color: var(--sour-lime);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .avatar-box.cyan {
+            background: var(--sour-cyan-dim);
+            border-color: rgba(0, 240, 255, 0.4);
+            color: var(--sour-cyan);
+        }
+
+        .comp-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .date-chip {
+            font-family: monospace;
+            font-size: 0.78rem;
+            background: #0a0c10;
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.65rem;
+            border-radius: 8px;
+            color: var(--text-muted);
+        }
+
+        .place-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: var(--sour-cyan-dim);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: var(--sour-cyan);
+        }
+
+        .place-chip.gold {
+            background: var(--sour-lime-dim);
+            border-color: rgba(163, 255, 18, 0.5);
+            color: var(--sour-lime);
+        }
+
+        /* =====================================================================
+           ADMIN-BEREICH STYLES
+           ===================================================================== */
+        .admin-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .login-container {
+            max-width: 420px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 0.95rem;
+            border-radius: var(--radius-sm);
+            background: #0a0c10;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--sour-lime);
+        }
+
+        .admin-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            background: #0a0c10;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-top: 0.65rem;
+        }
+
+        .export-textarea {
+            width: 100%;
+            margin-top: 0.85rem;
+            padding: 0.85rem;
+            border-radius: var(--radius-sm);
+            background: #07090c;
+            border: 1px solid var(--border-color);
+            color: var(--sour-lime);
+            font-family: monospace;
+            font-size: 0.78rem;
+            resize: vertical;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--sour-lime);
+            color: #0a0c10;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Vollbild-Modal Overlay für Besucher zum Neuladen */
+        .global-reload-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(5, 7, 11, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1.25rem;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.25s ease forwards;
+        }
+
+        .global-reload-overlay.visible {
+            display: flex;
+        }
+
+        .global-reload-modal {
+            width: 100%;
+            max-width: 460px;
+            background: linear-gradient(165deg, #161c28 0%, #0e121a 100%);
+            border: 1.5px solid rgba(163, 255, 18, 0.55);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.65rem;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(163, 255, 18, 0.16);
+        }
+
+        .megaphone-pulse {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.15rem;
+            border-radius: 18px;
+            background: var(--sour-lime-dim);
+            border: 1px solid rgba(163, 255, 18, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: pulseMegaphone 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseMegaphone {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(163, 255, 18, 0.35);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 12px rgba(163, 255, 18, 0);
+            }
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--sour-cyan);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         HEADER MIT BURGER-MENÜ (3 STRICHE)
+         ===================================================================== -->
+    <header>
+        <div class="nav-container">
+            <div class="brand" onclick="navigateTo('home')">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+                <span id="brand-name-display" class="brand-name">DIE SAUREN <span>GLÜHWÜRMCHEN</span></span>
+            </div>
+
+            <!-- 3-Striche Burger-Menü Button -->
+            <button id="burger-btn" class="burger-btn" aria-label="Menü öffnen" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VOLLBILD-OVERLAY MODAL FÜR BESUCHER (WIRD ÜBER ADMIN GESTEUERT)
+         ===================================================================== -->
+    <div id="global-reload-overlay" class="global-reload-overlay" role="dialog" aria-modal="true" aria-labelledby="reload-modal-title">
+        <div class="global-reload-modal">
+            <div class="megaphone-pulse" aria-hidden="true">📢</div>
+            <span class="section-eyebrow" style="margin-bottom: 0.4rem;">// SYSTEM_UPDATE</span>
+            <h2 id="reload-modal-title" style="font-size: 1.55rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-main);">
+                Wichtige Info der Robotik AG
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                Liebe Besucher der Robotik AG, wir haben gerade neue Inhalte, Ergebnisse oder Team-Infos aktualisiert. Bitte ladet die Website kurz neu, damit alle Änderungen vollständig angewendet werden!
+            </p>
+            <button type="button" id="visitor-reload-now-btn" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 0.95rem 1.25rem;">
+                🔄 Seite neu laden
+            </button>
+        </div>
+    </div>
+
+    <!-- Abdunkelung & Ausklappbares Navigations-Menü -->
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <nav id="nav-drawer" class="nav-drawer" aria-label="Hauptnavigation">
+        <div>
+            <span class="section-eyebrow" style="margin-bottom: 1rem;">// NAVIGATION</span>
+            <div class="nav-list">
+                <button class="nav-item active" data-target="home" onclick="navigateTo('home')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Home
+                </button>
+                <button class="nav-item" data-target="team" onclick="navigateTo('team')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Team (Wer sind wir?)
+                </button>
+                <button class="nav-item" data-target="wettbewerbe" onclick="navigateTo('wettbewerbe')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                    Wettbewerbe
+                </button>
+                <button class="nav-item" data-target="sponsoren" onclick="navigateTo('sponsoren')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    Sponsoren & Partner
+                </button>
+                <button class="nav-item" data-target="admin" onclick="navigateTo('admin')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    Admin-Bereich
+                </button>
+            </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">Robotik AG • Lessing-Gymnasium</p>
+            <a href="https://www.lgnu.de" target="_blank" rel="noopener noreferrer" style="color: var(--sour-cyan); font-size: 0.85rem; font-weight: 600; text-decoration: none;">
+                ↗ www.lgnu.de besuchen
+            </a>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         HAUPTBEREICH MIT DEN 4 SEPARATEN SEITEN
+         ===================================================================== -->
+    <main>
+        <!-- =================================================================
+             SEITE 1: HOME
+             ================================================================= -->
+        <section id="page-home" class="page-view active">
+            <div class="hero-grid">
+                <div>
+                    <div class="tag-badge">
+                        <span class="pulse-dot"></span>
+                        Robotik AG • Lessing-Gymnasium
+                    </div>
+                    <h1 class="page-title">Wir sind <span id="home-team-name" class="text-gradient">Die Sauren Glühwürmchen</span></h1>
+                    <p id="home-desc-text" class="hero-desc">
+                        Willkommen auf unserer offiziellen Plaketten-Seite! Wir konstruieren, löten und programmieren unseren eigenen Renn-Roboter für das große Mario-Kart Rennen.
+                    </p>
+
+                    <div class="spec-pills">
+                        <div class="spec-pill">
+                            <span class="spec-pill-icon">🏁</span>
+                            <div>
+                                <div class="spec-pill-label">Aktueller Wettbewerb</div>
+                                <div id="home-latest-comp" class="spec-pill-val">Mario-Kart (Februar 2027)</div>
+                            </div>
+                        </div>
+                        <div class="spec-pill">
+                            <span class="spec-pill-icon">⚡</span>
+                            <div>
+                                <div class="spec-pill-label">Steuerung & Code</div>
+                                <div class="spec-pill-val">ESP 32 S3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-group">
+                        <button class="btn btn-primary" onclick="navigateTo('wettbewerbe')">
+                            🏆 Zu den Wettbewerben
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('team')">
+                            👥 Unser Team ansehen
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('sponsoren')">
+                            🤝 Sponsoren & Partner
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tech-Kart Illustration -->
+                <div class="kart-card">
+                    <div class="kart-card-header">
+                        <span>SYS://ESP32-S3-CORE</span>
+                        <span style="color: var(--sour-lime);">● READY TO RACE</span>
+                    </div>
+                    <svg viewBox="0 0 320 190" width="100%" height="190" style="height: auto; display: block;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="160" cy="95" r="74" fill="#a3ff12" fill-opacity="0.06" stroke="#a3ff12" stroke-opacity="0.25" stroke-dasharray="5 5"/>
+                        <path d="M25 156 H295" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.55"/>
+                        <path d="M55 166 H250" stroke="#a3ff12" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 8"/>
+                        <!-- Chassis -->
+                        <path d="M75 125 L105 90 H195 L235 115 L250 130 H65 Z" fill="#171c28" stroke="#a3ff12" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Spoiler -->
+                        <path d="M68 90 L55 68 H85 L88 90" fill="#00f0ff" fill-opacity="0.2" stroke="#00f0ff" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- ESP32-S3 Chip -->
+                        <rect x="124" y="70" width="58" height="26" rx="4" fill="#0a0c10" stroke="#00f0ff" stroke-width="2.5"/>
+                        <text x="153" y="87" fill="#a3ff12" font-family="monospace" font-size="9.5" font-weight="bold" text-anchor="middle">ESP32-S3</text>
+                        <!-- Funkwellen -->
+                        <path d="M142 61 Q153 53 164 61" stroke="#a3ff12" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M135 54 Q153 42 171 54" stroke="#a3ff12" stroke-width="2" stroke-linecap="round" stroke-opacity="0.6"/>
+                        <!-- Räder -->
+                        <circle cx="95" cy="133" r="21" fill="#0a0c10" stroke="#a3ff12" stroke-width="4"/>
+                        <circle cx="95" cy="133" r="7" fill="#00f0ff"/>
+                        <circle cx="220" cy="135" r="18" fill="#0a0c10" stroke="#a3ff12" stroke-width="4"/>
+                        <circle cx="220" cy="135" r="6" fill="#00f0ff"/>
+                    </svg>
+                    <div style="display: flex; justify-content: space-between; font-family: monospace; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 0.75rem; margin-top: 0.5rem;">
+                        <span id="kart-team-name">TEAM: DIE SAUREN GLÜHWÜRMCHEN</span>
+                        <span style="color: var(--sour-cyan);">LGNU ROBOTIK</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schulwebsite Verlinkung -->
+            <div class="school-banner">
+                <div>
+                    <span class="section-eyebrow">// UNSERE SCHULE</span>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Lessing-Gymnasium</h2>
+                    <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 540px;">
+                        Entstanden in der Robotik AG des Lessing-Gymnasiums. Mehr Infos über unsere Schule und unsere AGs findest du direkt auf der offiziellen Schulhomepage.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.65rem; flex-shrink: 0;">
+                    <a href="https://www.lgnu.de/lernen-erleben/robotik" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        🤖 Zu Robotik Info ↗
+                    </a>
+                    <a href="https://www.lgnu.de" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+                        Zur Schulwebsite (www.lgnu.de) ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEITE 2: TEAM (WER SIND WIR?)
+             ================================================================= -->
+        <section id="page-team" class="page-view">
+            <span class="section-eyebrow">// TEAM_ROSTER</span>
+            <h1 class="page-title">Wer sind <span class="text-gradient">wir?</span></h1>
+            <p style="color: var(--text-muted); max-width: 620px;">
+                Wir sind das Team <strong id="team-page-name">„Die Sauren Glühwürmchen“</strong> aus der Robotik AG am Lessing-Gymnasium. Gemeinsam entwickeln wir Hardware, Mechanik und die ESP 32 S3 Software für unseren Renn-Roboter.
+            </p>
+
+            <!-- Dynamische Team-Liste -->
+            <div id="team-cards-container" class="cards-grid team-grid"></div>
+        </section>
+
+        <!-- =================================================================
+             SEITE 3: WETTBEWERBE & PLATZIERUNGEN
+             ================================================================= -->
+        <section id="page-wettbewerbe" class="page-view">
+            <span class="section-eyebrow">// TOURNAMENTS_&_RESULTS</span>
+            <h1 class="page-title">Unsere <span class="text-gradient">Wettbewerbe</span></h1>
+            <p style="color: var(--text-muted); max-width: 620px;">
+                Alle Infos zu unseren aktuellen Projekten, Rennterminen und erreichten Platzierungen auf einen Blick.
+            </p>
+
+            <!-- Dynamische Wettbewerbs-Liste -->
+            <div id="comp-cards-container" class="cards-grid comp-grid"></div>
+        </section>
+
+        <!-- =================================================================
+             SEITE 4: SPONSOREN & PARTNER
+             ================================================================= -->
+        <section id="page-sponsoren" class="page-view">
+            <span class="section-eyebrow">// SPONSORS_&_PARTNERS</span>
+            <h1 class="page-title">Sponsoren & <span class="text-gradient">Partner</span></h1>
+            <p style="color: var(--text-muted); max-width: 640px;">
+                Vielen Dank an alle Unterstützer, Sponsoren und Partner, die unsere Robotik AG und unser ESP32-S3 Projekt möglich machen!
+            </p>
+
+            <!-- Dynamische Sponsoren-Liste -->
+            <div id="sponsors-cards-container" class="cards-grid comp-grid"></div>
+        </section>
+
+        <!-- =================================================================
+             SEITE 5: ADMIN-BEREICH (PASSWORT: RAG2027)
+             ================================================================= -->
+        <section id="page-admin" class="page-view">
+            <span class="section-eyebrow">// RESTRICTED_ACCESS</span>
+            <h1 class="page-title">Admin-<span class="text-gradient">Bereich</span></h1>
+
+            <!-- Login-Maske -->
+            <div id="admin-login-view" class="admin-box login-container">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔒</div>
+                <h2 style="font-size: 1.35rem; margin-bottom: 0.4rem;">Team-Authentifizierung</h2>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+                    Bitte gib das Team-Passwort ein, um Wettbewerbe und Teammitglieder zu bearbeiten.
+                </p>
+                <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <input type="password" id="admin-pw-input" class="form-input" placeholder="Passwort eingeben..." required>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Admin-Bereich entsperren
+                    </button>
+                </form>
+                <p id="admin-login-error" style="display: none; color: var(--danger); font-size: 0.82rem; margin-top: 0.75rem; font-weight: 600;">
+                    Falsches Passwort! Bitte erneut versuchen.
+                </p>
+            </div>
+
+            <!-- Entsperrtes Admin-Dashboard -->
+            <div id="admin-dashboard-view" style="display: none;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem;">
+                    <span style="color: var(--sour-lime); font-weight: 700; font-size: 0.92rem;">🔓 Eingeloggt als Admin</span>
+                    <button id="admin-logout-btn" class="btn btn-secondary" style="padding: 0.5rem 0.9rem; font-size: 0.82rem;">
+                        Admin sperren
+                    </button>
+                </div>
+
+                <!-- 0. TEAMNAME & STARTSEITEN-BESCHREIBUNG BEARBEITEN -->
+                <div class="admin-box">
+                    <h2 style="font-size: 1.25rem; color: var(--sour-lime);">🏷️ Teamname & Startseite bearbeiten</h2>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+                        Ändere hier euren Teamnamen (wird überall auf der Seite automatisch ersetzt) sowie den Begrüßungstext auf der Home-Seite.
+                    </p>
+                    <form id="edit-home-desc-form" class="form-grid">
+                        <div class="form-group">
+                            <label for="admin-team-name-input">Teamname (überall auf der Website) *</label>
+                            <input type="text" id="admin-team-name-input" class="form-input" placeholder="z. B. Die Sauren Glühwürmchen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-home-desc-input">Beschreibungstext auf Home *</label>
+                            <textarea id="admin-home-desc-input" class="form-input" rows="3" required></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-primary">💾 Teamname & Beschreibung speichern</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 1. WETTBEWERBE VERWALTEN -->
+                <div class="admin-box">
+                    <h2 style="font-size: 1.25rem; color: var(--sour-lime);">🏆 Wettbewerbe verwalten</h2>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+                        Füge neue Wettbewerbe, Termine, Infos oder Platzierungen hinzu oder lösche bestehende Einträge.
+                    </p>
+
+                    <form id="add-comp-form" class="form-grid two-col">
+                        <div class="form-group">
+                            <label for="new-comp-name">Wettbewerb / Event *</label>
+                            <input type="text" id="new-comp-name" class="form-input" placeholder="z. B. Mario-Kart Rennen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-comp-date">Wann? (Datum / Monat) *</label>
+                            <input type="text" id="new-comp-date" class="form-input" placeholder="z. B. Februar 2027" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-comp-place">Platzierung / Status *</label>
+                            <input type="text" id="new-comp-place" class="form-input" placeholder="z. B. 1. Platz oder In Vorbereitung" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-comp-info">Infos & Technik-Details *</label>
+                            <input type="text" id="new-comp-info" class="form-input" placeholder="z. B. Steuerung mit ESP32-S3" required>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="btn btn-primary">+ Wettbewerb hinzufügen</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h3 style="font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktuelle Wettbewerbe</h3>
+                        <div id="admin-comp-list"></div>
+                    </div>
+                </div>
+
+                <!-- 2. TEAMMITGLIEDER VERWALTEN -->
+                <div class="admin-box">
+                    <h2 style="font-size: 1.25rem; color: var(--sour-cyan);">👥 Teammitglieder verwalten</h2>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+                        Trage weitere Vornamen oder neue Mitglieder ein oder entferne Personen aus der Liste.
+                    </p>
+
+                    <form id="add-member-form" class="form-grid two-col">
+                        <div class="form-group">
+                            <label for="new-member-name">Name des Mitglieds *</label>
+                            <input type="text" id="new-member-name" class="form-input" placeholder="z. B. Max Mustermann" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-member-role">Rolle / Bereich (optional)</label>
+                            <input type="text" id="new-member-role" class="form-input" placeholder="z. B. ESP32-S3 Programmierung">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="btn btn-cyan">+ Mitglied hinzufügen</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h3 style="font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktuelle Teammitglieder</h3>
+                        <div id="admin-member-list"></div>
+                    </div>
+                </div>
+
+                <!-- 2B. SPONSOREN & PARTNER VERWALTEN -->
+                <div class="admin-box">
+                    <h2 style="font-size: 1.25rem; color: var(--sour-lime);">🤝 Sponsoren & Partner verwalten</h2>
+                    <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+                        Füge Sponsoren, Förderer oder Partner inklusive Website-Link hinzu oder entferne bestehende Einträge.
+                    </p>
+
+                    <form id="add-sponsor-form" class="form-grid two-col">
+                        <div class="form-group">
+                            <label for="new-sponsor-name">Name des Sponsors / Partners *</label>
+                            <input type="text" id="new-sponsor-name" class="form-input" placeholder="z. B. Förderverein Lessing-Gymnasium" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-sponsor-url">Website-Link (optional)</label>
+                            <input type="url" id="new-sponsor-url" class="form-input" placeholder="z. B. https://www.beispiel.de">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="new-sponsor-desc">Beschreibung / Unterstützung *</label>
+                            <input type="text" id="new-sponsor-desc" class="form-input" placeholder="z. B. Unterstützung bei ESP32-S3 Hardware & Bauteilen" required>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="btn btn-primary">+ Sponsor / Partner hinzufügen</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h3 style="font-size: 0.92rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Aktuelle Sponsoren & Partner</h3>
+                        <div id="admin-sponsor-list"></div>
+                    </div>
+                </div>
+
+                <!-- 3. LIVE-BENACHRICHTIGUNG FÜR BESUCHER -->
+                <div class="admin-box" style="border-color: rgba(163, 255, 18, 0.4);">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                        <h2 style="font-size: 1.2rem; color: var(--sour-lime);">📢 Live-Benachrichtigung & Cloud-Sync</h2>
+                        <span id="sync-status-badge" class="date-chip" style="color: var(--sour-cyan);">Cloud-Sync: Verbinde...</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.45rem;">
+                        Alle Änderungen werden automatisch online gespeichert und auf anderen Geräten synchronisiert. Zusätzlich kannst du hier ein Vollbild-Hinweis-Fenster für alle Besucher einblenden:
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.65rem;">
+                        <span id="reload-banner-status" class="date-chip" style="color: var(--text-muted);">Hinweis-Fenster: Ausgeblendet</span>
+                    </div>
+                    <div class="form-grid two-col" style="margin-top: 0.85rem;">
+                        <div class="form-group">
+                            <label for="admin-jsonbin-id-input">JSONBin.io Bin-ID (z. B. 6750a1b2...)</label>
+                            <input type="text" id="admin-jsonbin-id-input" class="form-input" placeholder="Deine Bin-ID von jsonbin.io">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-jsonbin-key-input">JSONBin.io X-Master-Key</label>
+                            <input type="password" id="admin-jsonbin-key-input" class="form-input" placeholder="$2a$10$...">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="button" id="save-cloud-url-btn" class="btn btn-cyan" style="padding: 0.65rem 1.1rem;">🔗 JSONBin verbinden & speichern</button>
+                        </div>
+                    </div>
+                    <div style="background: #0a0c10; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 0.95rem; margin-top: 0.85rem; font-size: 0.84rem; color: var(--text-main);">
+                        <em>„Liebe Besucher der Robotik AG, wir haben gerade neue Inhalte, Ergebnisse oder Team-Infos aktualisiert. Bitte ladet die Website kurz neu, damit alle Änderungen vollständig angewendet werden!“</em>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <button type="button" id="send-reload-alert-btn" class="btn btn-primary">
+                            📢 Besucher-Hinweis zum Neuladen senden
+                        </button>
+                        <button type="button" id="hide-reload-alert-btn" class="btn btn-secondary">
+                            ✖ Hinweis ausblenden
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Benachrichtigung -->
+    <div id="toast" class="toast-msg">Gespeichert!</div>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer>
+        <strong id="footer-team-name">DIE SAUREN GLÜHWÜRMCHEN</strong> • Robotik AG am Lessing-Gymnasium • <a href="https://www.lgnu.de" target="_blank" rel="noopener noreferrer">www.lgnu.de</a>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIK (SPA-Navigation, Admin-Verwaltung & Cloud-Speicherung)
+         ===================================================================== -->
+    <script>
+        // =====================================================================
+        // JSONBIN.IO CLOUD-SPEICHER (HIER BIN-ID & MASTER-KEY EINTRAGEN)
+        // =====================================================================
+        const DEFAULT_JSONBIN_ID = "";
+        const DEFAULT_JSONBIN_KEY = "";
+        const JSONBIN_ID_STORAGE_KEY = "die_sauren_jsonbin_id";
+        const JSONBIN_KEY_STORAGE_KEY = "die_sauren_jsonbin_key";
+
+        function getJsonBinConfig() {
+            const binId = (localStorage.getItem(JSONBIN_ID_STORAGE_KEY) || DEFAULT_JSONBIN_ID).trim();
+            const masterKey = (localStorage.getItem(JSONBIN_KEY_STORAGE_KEY) || DEFAULT_JSONBIN_KEY).trim();
+            return { binId, masterKey };
+        }
+
+        const ADMIN_PASSWORD = "RAG2027";
+        const STORAGE_KEY = "die_sauren_robotik_v4";
+        const RELOAD_ACK_KEY = "die_sauren_reload_ack_ts";
+        let isSavingToCloud = false;
+
+        // Standard-Daten (werden geladen, falls noch nichts gespeichert wurde)
+        const initialData = {
+            updatedAt: 1,
+            teamName: "Die Sauren Glühwürmchen",
+            homeDescription: "Willkommen auf unserer offiziellen Plaketten-Seite! Wir konstruieren, löten und programmieren unseren eigenen Renn-Roboter für das große Mario-Kart Rennen.",
+            reloadAlertActive: false,
+            reloadAlertTimestamp: 0,
+            members: [
+                { name: "Adrian Kehayov", role: "ESP 32 S3 Programmierung" },
+                { name: "Sofi Shoeb", role: "Bau der Hardware" },
+                { name: "Daniel Ernst", role: "HTML (Programmiersprache der Website) + Hilfe beim Programmieren und Bau der Hardware" },
+                { name: "Lasse Bengelsdorf", role: "Programmieren" },
+                { name: "Anvee Magdum", role: "Programmieren + Bau" }
+            ],
+            competitions: [
+                {
+                    name: "Mario-Kart Rennen",
+                    date: "Februar 2027",
+                    place: "In Vorbereitung",
+                    info: "Eigenbau Renn-Roboter gesteuert mit einem ESP 32 S3 – Konstruktion, Elektronik & Software."
+                }
+            ],
+            sponsors: [
+                {
+                    name: "Lessing-Gymnasium",
+                    desc: "Unsere Schule & Heimat der Robotik AG – Unterstützung bei Werkstatt, Technik und Projekten.",
+                    url: "https://www.lgnu.de"
+                }
+            ]
+        };
+
+        let appData = loadData();
+
+        // =====================================================================
+        // SPEICHER- & CLOUD-SYNCHRONISATIONS-LOGIK
+        // =====================================================================
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.competitions)) {
+                        if (!parsed.teamName) {
+                            parsed.teamName = initialData.teamName;
+                        }
+                        if (!parsed.homeDescription) {
+                            parsed.homeDescription = initialData.homeDescription;
+                        }
+                        if (!Array.isArray(parsed.sponsors)) {
+                            parsed.sponsors = JSON.parse(JSON.stringify(initialData.sponsors));
+                        }
+                        if (typeof parsed.reloadAlertActive !== "boolean") {
+                            parsed.reloadAlertActive = false;
+                        }
+                        if (typeof parsed.reloadAlertTimestamp !== "number") {
+                            parsed.reloadAlertTimestamp = 0;
+                        }
+                        if (typeof parsed.updatedAt !== "number") {
+                            parsed.updatedAt = 1;
+                        }
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn("Konnte gespeicherte Daten nicht laden:", e);
+            }
+            return JSON.parse(JSON.stringify(initialData));
+        }
+
+        function updateSyncBadge(text, isOk) {
+            const badge = document.getElementById("sync-status-badge");
+            if (!badge) return;
+            badge.textContent = text;
+            badge.style.color = isOk ? "var(--sour-lime)" : "var(--sour-cyan)";
+        }
+
+        function applyLoadedData(newData) {
+            if (!newData || typeof newData !== "object") return;
+            appData = {
+                updatedAt: Number(newData.updatedAt) || Date.now(),
+                teamName: newData.teamName || initialData.teamName,
+                homeDescription: newData.homeDescription || initialData.homeDescription,
+                reloadAlertActive: Boolean(newData.reloadAlertActive),
+                reloadAlertTimestamp: Number(newData.reloadAlertTimestamp) || 0,
+                members: Array.isArray(newData.members) ? newData.members : initialData.members,
+                competitions: Array.isArray(newData.competitions) ? newData.competitions : initialData.competitions,
+                sponsors: Array.isArray(newData.sponsors) ? newData.sponsors : initialData.sponsors
+            };
+            renderAll();
+        }
+
+        async function fetchFromCloud() {
+            const { binId, masterKey } = getJsonBinConfig();
+            if (!binId || !masterKey) {
+                updateSyncBadge("Cloud-Sync: Lokal (JSONBin optional)", false);
+                return false;
+            }
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+                    method: "GET",
+                    headers: {
+                        "X-Master-Key": masterKey,
+                        "X-Bin-Meta": "false"
+                    }
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const cloudData = await res.json();
+                if (cloudData && typeof cloudData === "object" && cloudData.teamName) {
+                    const localRaw = localStorage.getItem(STORAGE_KEY);
+                    let localUpdatedAt = 0;
+                    if (localRaw) {
+                        try {
+                            localUpdatedAt = Number(JSON.parse(localRaw).updatedAt || 0);
+                        } catch (e) {}
+                    }
+                    const cloudUpdatedAt = Number(cloudData.updatedAt || 0);
+                    if (cloudUpdatedAt >= localUpdatedAt) {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
+                        applyLoadedData(cloudData);
+                    }
+                    updateSyncBadge("JSONBin Sync: Aktiv (Alle Geräte)", true);
+                    return true;
+                }
+                updateSyncBadge("JSONBin Sync: Bereit", true);
+                return false;
+            } catch (err) {
+                updateSyncBadge("JSONBin Sync: Fehler bei ID/Key", false);
+                return false;
+            }
+        }
+
+        async function pushToCloud(dataPayload) {
+            const { binId, masterKey } = getJsonBinConfig();
+            if (!binId || !masterKey) {
+                updateSyncBadge("Cloud-Sync: Lokal gespeichert", false);
+                return;
+            }
+            isSavingToCloud = true;
+            updateSyncBadge("JSONBin Sync: Speichere...", false);
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": masterKey
+                    },
+                    body: JSON.stringify(dataPayload)
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                updateSyncBadge("JSONBin Sync: Gespeichert für alle!", true);
+            } catch (err) {
+                updateSyncBadge("JSONBin Sync: Fehler beim Speichern", false);
+            } finally {
+                isSavingToCloud = false;
+            }
+        }
+
+        function saveData() {
+            appData.updatedAt = Date.now();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.warn("Konnte Daten nicht lokal speichern:", e);
+            }
+            pushToCloud(appData);
+            renderAll();
+        }
+
+        function initDataSync() {
+            const { binId, masterKey } = getJsonBinConfig();
+            if (binId && masterKey) {
+                fetchFromCloud();
+                setInterval(() => {
+                    if (!isSavingToCloud) {
+                        fetchFromCloud();
+                    }
+                }, 8000);
+            } else {
+                updateSyncBadge("Cloud-Sync: Lokal (JSONBin optional)", false);
+            }
+
+            window.addEventListener("storage", (e) => {
+                if (e.key === STORAGE_KEY && e.newValue) {
+                    try {
+                        applyLoadedData(JSON.parse(e.newValue));
+                    } catch (err) {}
+                }
+            });
+        }
+
+        // =====================================================================
+        // SEITEN-NAVIGATION & BURGER-MENÜ (3 STRICHE)
+        // =====================================================================
+        function navigateTo(pageId) {
+            document.querySelectorAll(".page-view").forEach(section => {
+                section.classList.remove("active");
+            });
+
+            const targetSection = document.getElementById("page-" + pageId);
+            if (targetSection) {
+                targetSection.classList.add("active");
+            }
+
+            document.querySelectorAll(".nav-item").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.target === pageId);
+            });
+
+            closeDrawer();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleDrawer() {
+            const drawer = document.getElementById("nav-drawer");
+            const overlay = document.getElementById("drawer-overlay");
+            const btn = document.getElementById("burger-btn");
+            const isOpen = drawer.classList.contains("open");
+
+            if (isOpen) {
+                closeDrawer();
+            } else {
+                drawer.classList.add("open");
+                overlay.classList.add("open");
+                btn.classList.add("active");
+                btn.setAttribute("aria-expanded", "true");
+            }
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById("nav-drawer");
+            const overlay = document.getElementById("drawer-overlay");
+            const btn = document.getElementById("burger-btn");
+            drawer.classList.remove("open");
+            overlay.classList.remove("open");
+            btn.classList.remove("active");
+            btn.setAttribute("aria-expanded", "false");
+        }
+
+        // =====================================================================
+        // DYNAMISCHES RENDERN VON HOME, TEAM, WETTBEWERBEN & SPONSOREN
+        // =====================================================================
+        function renderAll() {
+            renderHomeContent();
+            renderTeamCards();
+            renderCompetitionCards();
+            renderSponsorCards();
+            renderAdminLists();
+            renderReloadBanner();
+        }
+
+        function renderReloadBanner() {
+            const overlay = document.getElementById("global-reload-overlay");
+            const statusChip = document.getElementById("reload-banner-status");
+            const acknowledgedTs = Number(localStorage.getItem(RELOAD_ACK_KEY) || "0");
+            const currentAlertTs = Number(appData.reloadAlertTimestamp || 0);
+
+            if (appData.reloadAlertActive && currentAlertTs > 0 && currentAlertTs > acknowledgedTs) {
+                overlay.classList.add("visible");
+            } else {
+                overlay.classList.remove("visible");
+            }
+
+            if (statusChip) {
+                if (appData.reloadAlertActive) {
+                    statusChip.textContent = "Hinweis-Fenster: Aktiv (sichtbar für Besucher)";
+                    statusChip.style.color = "var(--sour-lime)";
+                    statusChip.style.borderColor = "rgba(163, 255, 18, 0.45)";
+                } else {
+                    statusChip.textContent = "Hinweis-Fenster: Ausgeblendet";
+                    statusChip.style.color = "var(--text-muted)";
+                    statusChip.style.borderColor = "var(--border-color)";
+                }
+            }
+        }
+
+        function renderHomeContent() {
+            const rawTeamName = (appData.teamName || initialData.teamName).trim();
+
+            document.title = `${rawTeamName} | Robotik AG – Lessing-Gymnasium`;
+
+            const brandEl = document.getElementById("brand-name-display");
+            if (brandEl) {
+                const upperName = rawTeamName.toUpperCase();
+                const words = upperName.split(" ");
+                if (words.length > 1) {
+                    const lastWord = words.pop();
+                    brandEl.innerHTML = `${escapeHtml(words.join(" "))} <span>${escapeHtml(lastWord)}</span>`;
+                } else {
+                    brandEl.innerHTML = `<span>${escapeHtml(upperName)}</span>`;
+                }
+            }
+
+            const homeTeamEl = document.getElementById("home-team-name");
+            if (homeTeamEl) homeTeamEl.textContent = rawTeamName;
+
+            const kartTeamEl = document.getElementById("kart-team-name");
+            if (kartTeamEl) kartTeamEl.textContent = "TEAM: " + rawTeamName.toUpperCase();
+
+            const teamPageNameEl = document.getElementById("team-page-name");
+            if (teamPageNameEl) teamPageNameEl.textContent = `„${rawTeamName}“`;
+
+            const footerTeamEl = document.getElementById("footer-team-name");
+            if (footerTeamEl) footerTeamEl.textContent = rawTeamName.toUpperCase();
+
+            const descEl = document.getElementById("home-desc-text");
+            if (descEl) {
+                descEl.textContent = appData.homeDescription || initialData.homeDescription;
+            }
+
+            const latestCompEl = document.getElementById("home-latest-comp");
+            if (latestCompEl) {
+                if (appData.competitions.length > 0) {
+                    const latest = appData.competitions[0];
+                    latestCompEl.textContent = `${latest.name} (${latest.date})`;
+                } else {
+                    latestCompEl.textContent = "Noch kein Wettbewerb eingetragen";
+                }
+            }
+
+            const adminTeamInput = document.getElementById("admin-team-name-input");
+            if (adminTeamInput && document.activeElement !== adminTeamInput) {
+                adminTeamInput.value = rawTeamName;
+            }
+
+            const adminDescInput = document.getElementById("admin-home-desc-input");
+            if (adminDescInput && document.activeElement !== adminDescInput) {
+                adminDescInput.value = appData.homeDescription;
+            }
+
+            const adminBinIdInput = document.getElementById("admin-jsonbin-id-input");
+            if (adminBinIdInput && document.activeElement !== adminBinIdInput) {
+                adminBinIdInput.value = localStorage.getItem(JSONBIN_ID_STORAGE_KEY) || DEFAULT_JSONBIN_ID;
+            }
+            const adminBinKeyInput = document.getElementById("admin-jsonbin-key-input");
+            if (adminBinKeyInput && document.activeElement !== adminBinKeyInput) {
+                adminBinKeyInput.value = localStorage.getItem(JSONBIN_KEY_STORAGE_KEY) || DEFAULT_JSONBIN_KEY;
+            }
+        }
+
+        function renderTeamCards() {
+            const container = document.getElementById("team-cards-container");
+            container.innerHTML = "";
+
+            if (appData.members.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">Noch keine Teammitglieder eingetragen.</p>`;
+                return;
+            }
+
+            appData.members.forEach((member, idx) => {
+                const initials = member.name
+                    .split(" ")
+                    .map(part => part[0])
+                    .join("")
+                    .substring(0, 2)
+                    .toUpperCase() || "AG";
+
+                const isCyan = idx % 2 === 1;
+                const card = document.createElement("div");
+                card.className = "tech-card";
+                card.innerHTML = `
+                    <div class="member-row">
+                        <div class="avatar-box ${isCyan ? "cyan" : ""}">${escapeHtml(initials)}</div>
+                        <div>
+                            <h3 style="font-size: 1.08rem; font-weight: 700;">${escapeHtml(member.name)}</h3>
+                            <p style="font-size: 0.84rem; color: ${isCyan ? "var(--sour-cyan)" : "var(--sour-lime)"}; margin-top: 0.15rem;">
+                                ${escapeHtml(member.role || "Robotik AG Mitglied")}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderCompetitionCards() {
+            const container = document.getElementById("comp-cards-container");
+            container.innerHTML = "";
+
+            if (appData.competitions.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">Aktuell sind keine Wettbewerbe eingetragen.</p>`;
+                return;
+            }
+
+            appData.competitions.forEach((comp) => {
+                const isWinner = /1\.|platz|sieger|pokal|gold/i.test(comp.place);
+                const card = document.createElement("div");
+                card.className = "tech-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="comp-meta">
+                            <span class="date-chip">📅 ${escapeHtml(comp.date)}</span>
+                            <span class="place-chip ${isWinner ? "gold" : ""}">🏅 ${escapeHtml(comp.place)}</span>
+                        </div>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">${escapeHtml(comp.name)}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(comp.info)}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderSponsorCards() {
+            const container = document.getElementById("sponsors-cards-container");
+            if (!container) return;
+            container.innerHTML = "";
+
+            if (!appData.sponsors || appData.sponsors.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">Aktuell sind noch keine Sponsoren oder Partner eingetragen.</p>`;
+                return;
+            }
+
+            appData.sponsors.forEach((sponsor, idx) => {
+                const isCyan = idx % 2 === 1;
+                const card = document.createElement("div");
+                card.className = "tech-card";
+                const linkHtml = sponsor.url
+                    ? `<a href="${escapeHtml(sponsor.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: 1rem; padding: 0.55rem 0.95rem; font-size: 0.84rem; align-self: flex-start;">Website besuchen ↗</a>`
+                    : "";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="comp-meta">
+                            <span class="place-chip ${isCyan ? "" : "gold"}">🤝 Partner & Sponsor</span>
+                        </div>
+                        <h3 style="font-size: 1.22rem; font-weight: 800; margin-bottom: 0.45rem;">${escapeHtml(sponsor.name)}</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(sponsor.desc)}</p>
+                    </div>
+                    ${linkHtml}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderAdminLists() {
+            const compList = document.getElementById("admin-comp-list");
+            compList.innerHTML = "";
+            if (appData.competitions.length === 0) {
+                compList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Wettbewerbe vorhanden.</p>`;
+            } else {
+                appData.competitions.forEach((comp, index) => {
+                    const row = document.createElement("div");
+                    row.className = "admin-list-item";
+                    row.innerHTML = `
+                        <div>
+                            <strong style="font-size: 0.95rem;">${escapeHtml(comp.name)}</strong>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                ${escapeHtml(comp.date)} • <span style="color: var(--sour-cyan);">${escapeHtml(comp.place)}</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-danger" onclick="deleteCompetition(${index})">Löschen</button>
+                    `;
+                    compList.appendChild(row);
+                });
+            }
+
+            const memberList = document.getElementById("admin-member-list");
+            memberList.innerHTML = "";
+            if (appData.members.length === 0) {
+                memberList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Teammitglieder vorhanden.</p>`;
+            } else {
+                appData.members.forEach((member, index) => {
+                    const row = document.createElement("div");
+                    row.className = "admin-list-item";
+                    row.innerHTML = `
+                        <div>
+                            <strong style="font-size: 0.95rem;">${escapeHtml(member.name)}</strong>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                ${escapeHtml(member.role || "Robotik AG Mitglied")}
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-danger" onclick="deleteMember(${index})">Löschen</button>
+                    `;
+                    memberList.appendChild(row);
+                });
+            }
+
+            const sponsorList = document.getElementById("admin-sponsor-list");
+            if (sponsorList) {
+                sponsorList.innerHTML = "";
+                if (!appData.sponsors || appData.sponsors.length === 0) {
+                    sponsorList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Keine Sponsoren vorhanden.</p>`;
+                } else {
+                    appData.sponsors.forEach((sponsor, index) => {
+                        const row = document.createElement("div");
+                        row.className = "admin-list-item";
+                        row.innerHTML = `
+                            <div>
+                                <strong style="font-size: 0.95rem;">${escapeHtml(sponsor.name)}</strong>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                    ${escapeHtml(sponsor.desc)}
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-danger" onclick="deleteSponsor(${index})">Löschen</button>
+                        `;
+                        sponsorList.appendChild(row);
+                    });
+                }
+            }
+        }
+
+        // =====================================================================
+        // ADMIN AKTIONEN (HINZUFÜGEN & LÖSCHEN)
+        // =====================================================================
+        function deleteCompetition(index) {
+            appData.competitions.splice(index, 1);
+            saveData();
+            showToast("Wettbewerb gelöscht!");
+        }
+
+        function deleteMember(index) {
+            appData.members.splice(index, 1);
+            saveData();
+            showToast("Mitglied entfernt!");
+        }
+
+        function deleteSponsor(index) {
+            appData.sponsors.splice(index, 1);
+            saveData();
+            showToast("Sponsor entfernt!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // =====================================================================
+        // EVENT LISTENER INITIALISIEREN
+        // =====================================================================
+        function setupEventListeners() {
+            document.getElementById("burger-btn").addEventListener("click", toggleDrawer);
+            document.getElementById("drawer-overlay").addEventListener("click", closeDrawer);
+
+            document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const pwVal = document.getElementById("admin-pw-input").value.trim();
+                const errEl = document.getElementById("admin-login-error");
+
+                if (pwVal === ADMIN_PASSWORD) {
+                    errEl.style.display = "none";
+                    document.getElementById("admin-pw-input").value = "";
+                    document.getElementById("admin-login-view").style.display = "none";
+                    document.getElementById("admin-dashboard-view").style.display = "block";
+                    showToast("Admin-Bereich entsperrt!");
+                } else {
+                    errEl.style.display = "block";
+                }
+            });
+
+            document.getElementById("admin-logout-btn").addEventListener("click", () => {
+                document.getElementById("admin-dashboard-view").style.display = "none";
+                document.getElementById("admin-login-view").style.display = "block";
+                showToast("Admin-Bereich gesperrt.");
+            });
+
+            document.getElementById("edit-home-desc-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const newTeamName = document.getElementById("admin-team-name-input").value.trim();
+                const newDesc = document.getElementById("admin-home-desc-input").value.trim();
+                if (!newTeamName || !newDesc) return;
+                appData.teamName = newTeamName;
+                appData.homeDescription = newDesc;
+                saveData();
+                showToast("Teamname & Beschreibung gespeichert!");
+            });
+
+            document.getElementById("add-comp-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("new-comp-name").value.trim();
+                const date = document.getElementById("new-comp-date").value.trim();
+                const place = document.getElementById("new-comp-place").value.trim();
+                const info = document.getElementById("new-comp-info").value.trim();
+
+                if (!name || !date || !place || !info) return;
+
+                appData.competitions.unshift({ name, date, place, info });
+                saveData();
+                e.target.reset();
+                showToast("Wettbewerb hinzugefügt!");
+            });
+
+            document.getElementById("add-member-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("new-member-name").value.trim();
+                const role = document.getElementById("new-member-role").value.trim() || "Robotik AG Mitglied";
+
+                if (!name) return;
+
+                appData.members.push({ name, role });
+                saveData();
+                e.target.reset();
+                showToast("Mitglied hinzugefügt!");
+            });
+
+            document.getElementById("add-sponsor-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("new-sponsor-name").value.trim();
+                const url = document.getElementById("new-sponsor-url").value.trim();
+                const desc = document.getElementById("new-sponsor-desc").value.trim();
+
+                if (!name || !desc) return;
+
+                appData.sponsors.push({ name, url, desc });
+                saveData();
+                e.target.reset();
+                showToast("Sponsor / Partner hinzugefügt!");
+            });
+
+            document.getElementById("send-reload-alert-btn").addEventListener("click", () => {
+                const nowTs = Date.now();
+                appData.reloadAlertActive = true;
+                appData.reloadAlertTimestamp = nowTs;
+                localStorage.setItem(RELOAD_ACK_KEY, String(nowTs));
+                saveData();
+                showToast("Besucher-Hinweis zum Neuladen wurde gesendet!");
+            });
+
+            document.getElementById("hide-reload-alert-btn").addEventListener("click", () => {
+                appData.reloadAlertActive = false;
+                saveData();
+                showToast("Besucher-Hinweis ausgeblendet.");
+            });
+
+            document.getElementById("visitor-reload-now-btn").addEventListener("click", () => {
+                const currentTs = Number(appData.reloadAlertTimestamp || 0);
+                const ackTs = Math.max(currentTs, Date.now());
+                localStorage.setItem(RELOAD_ACK_KEY, String(ackTs));
+                document.getElementById("global-reload-overlay").classList.remove("visible");
+                window.location.reload();
+            });
+
+            // JSONBin.io Bin-ID & X-Master-Key speichern & verbinden
+            document.getElementById("save-cloud-url-btn").addEventListener("click", () => {
+                const binIdVal = document.getElementById("admin-jsonbin-id-input").value.trim();
+                const binKeyVal = document.getElementById("admin-jsonbin-key-input").value.trim();
+                localStorage.setItem(JSONBIN_ID_STORAGE_KEY, binIdVal);
+                localStorage.setItem(JSONBIN_KEY_STORAGE_KEY, binKeyVal);
+                if (binIdVal && binKeyVal) {
+                    fetchFromCloud().then((hasData) => {
+                        if (!hasData) pushToCloud(appData);
+                    });
+                    showToast("JSONBin verbunden!");
+                } else {
+                    updateSyncBadge("Cloud-Sync: Lokal aktiv", false);
+                    showToast("JSONBin-Daten entfernt.");
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAll();
+            setupEventListeners();
+            initDataSync();
+        });
+    </script>
+</body>
+</html>
